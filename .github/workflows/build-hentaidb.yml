@@ -11,7 +11,10 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew && ./gradlew :src:en:hentaidb:assembleDebug --no-daemon
+      - name: Auto-format code
+        run: chmod +x gradlew && ./gradlew :src:en:hentaidb:spotlessApply --no-daemon
+      - name: Build APK
+        run: ./gradlew :src:en:hentaidb:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: hentaidb-apk
