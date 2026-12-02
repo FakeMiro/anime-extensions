@@ -34,6 +34,8 @@ abstract class HentaiDB :
 
     override val supportsLatest = LATEST_FIRST.isNotEmpty()
 
+    override val supportsRelatedAnimes = false
+
     private val preferences by getPreferencesLazy()
 
     // ============================== Popular ===============================
@@ -81,6 +83,12 @@ abstract class HentaiDB :
             }
         }
     }
+
+    // ============================== Seasons ===============================
+
+    override fun seasonListRequest(anime: SAnime): Request = GET(toAbsolute(anime.url), headers)
+
+    override fun seasonListParse(response: Response): List<SAnime> = emptyList()
 
     // ============================== Episodes ==============================
 
