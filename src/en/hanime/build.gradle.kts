@@ -5,9 +5,9 @@ plugins {
 }
 
 yuzono {
-    name = "hanime.tv"
-    versionCode = 26
-    contentWarning = ContentWarning.NSFW
+    name = "Hanime"
+    versionCode = 1
+    contentWarning = ContentWarning.MIXED
     libVersion = "16"
 
     source {
@@ -16,16 +16,6 @@ yuzono {
     }
 }
 
-android {
-    // Chicory WASM runtime uses MethodHandle.invoke/invokeExact which requires API 26+;
-    // D8 cannot desugar these bytecode patterns. Override the project-wide minSdk (21).
-    defaultConfig {
-        minSdk = 26
-    }
-}
-
 dependencies {
     implementation(project(":lib:playlistutils"))
-    //noinspection UseTomlInstead
-    implementation("com.dylibso.chicory:runtime:1.7.5")
 }
