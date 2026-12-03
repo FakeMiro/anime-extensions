@@ -1,6 +1,13 @@
-name: Build HentaiDB
+name: Build Extension
 on:
   workflow_dispatch:
+    inputs:
+      lang:
+        description: Language folder (en, es, all)
+        default: en
+      name:
+        description: Extension folder name
+        default: hanime
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,10 +19,10 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - name: Auto-format code
-        run: chmod +x gradlew && ./gradlew :src:en:hentaidb:spotlessApply --no-daemon
+        run: chmod +x gradlew && ./gradlew :src:${{ inputs.lang }}:${{ inputs.name }}:spotlessApply --no-daemon
       - name: Build APK
-        run: ./gradlew :src:en:hentaidb:assembleDebug --no-daemon
+        run: ./gradlew :src:${{ inputs.lang }}:${{ inputs.name }}:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: hentaidb-apk
-          path: src/en/hentaidb/build/outputs/apk/debug/*.apk
+          name: ${{ inputs.name }}-apk
+          path: src/${{ inputs.lang }}/${{ inputs.name }}/build/outputs/apk/debug/*.apk
